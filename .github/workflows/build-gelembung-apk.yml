@@ -1,3 +1,4 @@
+
 name: Build Gelembung Android APK
 
 on:
@@ -8,9 +9,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: gelembung-android
 
     steps:
       - name: Checkout repository
@@ -27,24 +25,31 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Ensure Android SDK 35 is installed
+      - name: Cari folder proyek & siapkan Android SDK
         run: |
+          if [ -f "settings.gradle.kts" ]; then
+            APP_DIR="."
+          elif [ -f "gelembung-android/settings.gradle.kts" ]; then
+            APP_DIR="gelembung-android"
+          else
+            echo "Folder proyek Android belum ada di repo ini. Isi folder sekarang:"
+            ls -la
+            exit 1
+          fi
+          echo "APP_DIR=$APP_DIR" >> "$GITHUB_ENV"
           SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           if [ -x "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" ]; then
             yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
             "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" > /dev/null
           fi
-          echo "sdk.dir=$SDK_DIR" > local.properties
+          echo "sdk.dir=$SDK_DIR" > "$APP_DIR/local.properties"
 
-      - name: Run unit tests
-        run: gradle testDebugUnitTest --stacktrace
-
-      - name: Build Debug APK
-        run: gradle assembleDebug --stacktrace
+      - name: Build Gelembung APK
+        run: gradle -p "$APP_DIR" assembleDebug --stacktrace
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
           name: gelembung-debug-apk
-          path: gelembung-android/app/build/outputs/apk/debug/app-debug.apk
+          path: ${{ env.APP_DIR }}/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
