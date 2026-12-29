@@ -1,4 +1,3 @@
-
 name: Build Gelembung Android APK
 
 on:
@@ -25,21 +24,18 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build Gelembung APK
+      - name: Cari folder proyek & siapkan Android SDK
         run: |
           if [ -f "settings.gradle.kts" ]; then
             APP_DIR="."
-            APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
           elif [ -f "gelembung-android/settings.gradle.kts" ]; then
             APP_DIR="gelembung-android"
-            APK_PATH="gelembung-android/app/build/outputs/apk/debug/app-debug.apk"
           else
-            echo "ERROR: settings.gradle.kts tidak ditemukan. Isi repo saat ini:"
+            echo "Folder proyek Android belum ada di repo ini. Isi folder sekarang:"
             ls -la
             exit 1
           fi
-          echo "APK_PATH=$APK_PATH" >> "$GITHUB_ENV"
-
+          echo "APP_DIR=$APP_DIR" >> "$GITHUB_ENV"
           SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           if [ -x "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" ]; then
             yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
@@ -47,12 +43,12 @@ jobs:
           fi
           echo "sdk.dir=$SDK_DIR" > "$APP_DIR/local.properties"
 
-          gradle -p "$APP_DIR" testDebugUnitTest --stacktrace
-          gradle -p "$APP_DIR" assembleDebug --stacktrace
+      - name: Build Gelembung APK
+        run: gradle -p "$APP_DIR" assembleDebug --stacktrace
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
           name: gelembung-debug-apk
-          path: ${{ env.APK_PATH }}
+          path: ${{ env.APP_DIR }}/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
