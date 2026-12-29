@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Agenda</string>
+
+    <!-- Navigasi Utama -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_schedule">Jadwal</string>
+    <string name="nav_tasks">PR</string>
+    <string name="nav_progress">Progres</string>
+    <string name="nav_exams">Ulangan</string>
+    <string name="nav_calendar">Kalender</string>
+    <string name="nav_settings">Pengaturan</string>
+
+    <!-- Kanal Notifikasi -->
+    <string name="channel_task_name">Pengingat Tugas</string>
+    <string name="channel_task_description">Notifikasi tenggat PR dan tugas sekolah sebelum batas waktu.</string>
+    <string name="channel_exam_name">Pengingat Ulangan</string>
+    <string name="channel_exam_description">Notifikasi otomatis 14 hari, 7 hari, 3 hari, 2 hari, dan 1 hari sebelum ulangan.</string>
+
+    <!-- Aksi Umum -->
+    <string name="action_save">Simpan</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_edit">Ubah</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_confirm">Konfirmasi</string>
+    <string name="action_add">Tambah</string>
+
+    <!-- Empty States -->
+    <string name="empty_tasks_title">Belum ada tugas. Tandai tenggat pertamamu.</string>
+    <string name="empty_exams_title">Belum ada jadwal ulangan tercatat.</string>
+    <string name="empty_schedule_title">Belum ada mata pelajaran pada hari ini.</string>
+    <string name="empty_calendar_title">Tidak ada agenda pada tanggal ini.</string>
+
+    <!-- Dialog Hapus -->
+    <string name="dialog_delete_title">Hapus catatan?</string>
+    <string name="dialog_delete_message">Data yang dihapus tidak dapat dipulihkan kecuali dari cadangan.</string>
+</resources>

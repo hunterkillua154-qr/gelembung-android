@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palet terpusat AGENDA — MIMI (Little Green Study Buddy) -->
+    <color name="mimi_mint">#B9DFC2</color>
+    <color name="mimi_sage">#91B99A</color>
+    <color name="mimi_pistachio">#D9E8AD</color>
+    <color name="mimi_forest">#365B46</color>
+    <color name="mimi_cream">#FFF8E9</color>
+    <color name="mimi_peach">#F4B9A8</color>
+
+    <!-- Alias tema terang (Cream Sage) -->
+    <color name="clay_bg_light">#FFF8E8</color>
+    <color name="clay_card_light">#FFFDF7</color>
+    <color name="clay_green_primary">#315F4A</color>
+    <color name="clay_matcha">#B9DFC2</color>
+    <color name="clay_peach">#F4B9A8</color>
+    <color name="clay_yellow">#D9E8AD</color>
+    <color name="clay_ink_light">#315F4A</color>
+
+    <!-- Alias tema gelap (Midnight Sage) -->
+    <color name="clay_bg_dark">#151C2B</color>
+    <color name="clay_card_dark">#29384A</color>
+    <color name="clay_ink_dark">#EEF3F8</color>
+
+    <!-- Latar Adaptive Icon -->
+    <color name="agenda_launcher_bg">@color/clay_bg_light</color>
+</resources>

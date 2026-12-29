@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agenda</title>
+    <meta
+      name="description"
+      content="Agenda adalah planner sekolah pribadi 100% offline dengan maskot Mimi — Little Green Study Buddy."
+    />
+    <meta property="og:title" content="Agenda" />
+    <meta
+      property="og:description"
+      content="Planner sekolah pribadi 100% offline dengan maskot Mimi, jadwal pelajaran, PR/tugas, ulangan, dan kalender."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Fredoka:wght@600;700&family=Lora:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('agenda_offline_preview_v1');
+          var mode = 'SYSTEM';
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.setting && (parsed.setting.themeMode === 'LIGHT' || parsed.setting.themeMode === 'DARK' || parsed.setting.themeMode === 'SYSTEM')) {
+              mode = parsed.setting.themeMode;
+            }
+          }
+          var isDark = mode === 'DARK' || (mode === 'SYSTEM' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch (e) {
+          // Ignore storage read errors before app mount
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[#FFF8E8] text-[#315F4A] dark:bg-[#151C2B] dark:text-[#EEF3F8] antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

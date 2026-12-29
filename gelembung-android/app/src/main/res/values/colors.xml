@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="gelembung_green_primary">#1E7A4B</color>
+    <color name="gelembung_green_dark">#145534</color>
+    <color name="gelembung_green_container">#D7F0E1</color>
+    <color name="gelembung_bg_light">#F6FBF7</color>
+    <color name="gelembung_bg_dark">#101713</color>
+    <color name="gelembung_white">#FFFFFF</color>
+    <color name="gelembung_text_dark">#16201A</color>
+    <color name="gelembung_text_light">#E2ECE5</color>
+    <color name="gelembung_error">#B3261E</color>
+    <color name="gelembung_warning">#9A6700</color>
+</resources>

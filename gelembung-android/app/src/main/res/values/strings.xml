@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gelembung</string>
+    <string name="app_tagline">Peluncur balon web ringan dan hemat daya</string>
+    <string name="app_version_label">Versi %1$s</string>
+
+    <!-- Navigasi -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_bubbles">Balon</string>
+    <string name="nav_settings">Pengaturan</string>
+    <string name="nav_about">Info</string>
+    <string name="nav_back">Kembali</string>
+
+    <!-- Notification & Foreground Service -->
+    <string name="notif_channel_id">gelembung_service_channel</string>
+    <string name="notif_channel_name">Layanan Balon Gelembung</string>
+    <string name="notif_channel_desc">Menampilkan notifikasi wajib selama balon mengambang aktif.</string>
+    <string name="notif_title">Gelembung aktif (%1$d balon)</string>
+    <string name="notif_content_idle">Ketuk untuk membuka pengaturan balon.</string>
+    <string name="notif_content_webview">Jendela web aktif di atas layar.</string>
+    <string name="notif_action_stop">Hentikan</string>
+    <string name="notif_action_open">Buka</string>
+
+    <!-- Splash & Onboarding -->
+    <string name="splash_loading">Menyiapkan aplikasi…</string>
+    <string name="onboarding_title_1">Selamat datang di Gelembung</string>
+    <string name="onboarding_desc_1">Akses layanan komunikasi dan media sosial versi web resmi melalui balon mengambang yang ringan, hemat RAM, dan ramah baterai.</string>
+    <string name="onboarding_title_2">Izin Overlay dan Layanan Latar Depan</string>
+    <string name="onboarding_desc_2">Gelembung memerlukan izin \"Tampilkan di atas aplikasi lain\" untuk menggambar balon dan satu Foreground Service dengan notifikasi wajib agar balon tetap dikelola dengan stabil. Aplikasi tidak meminta izin kontak, SMS, telepon, lokasi, mikrofon, kamera, atau penyimpanan.</string>
+    <string name="onboarding_title_3">Keterbatasan WebView &amp; Layanan</string>
+    <string name="onboarding_desc_3">Jendela mengambang menampilkan versi web resmi (WebView), bukan tampilan asli aplikasi pihak ketiga. Hanya satu WebView aktif pada satu waktu dan langsung dihancurkan saat ditutup/diminimalkan. Beberapa layanan dapat membatasi login WebView atau tidak memiliki versi web memadai—untuk itu tersedia mode pintasan aplikasi asli atau buka di browser eksternal.</string>
+    <string name="onboarding_title_4">Catatan WhatsApp Web &amp; Keamanan</string>
+    <string name="onboarding_desc_4">WhatsApp Web menggunakan mekanisme perangkat tertaut dengan proses penautan tersendiri. Setelah tertaut, HP utama tidak selalu harus tersambung internet setiap saat, namun fitur dan kompatibilitas dapat berbeda dari aplikasi asli. Gelembung tidak menyimpan kata sandi Anda secara manual.</string>
+    <string name="onboarding_next">Lanjut</string>
+    <string name="onboarding_skip">Lewati</string>
+    <string name="onboarding_finish">Mulai Gunakan</string>
+    <string name="onboarding_consent_note">Layanan balon tidak akan berjalan otomatis sebelum Anda mengaktifkannya sendiri.</string>
+
+    <!-- Beranda -->
+    <string name="home_service_status_title">Status Layanan</string>
+    <string name="home_service_running">Aktif (1 Foreground Service)</string>
+    <string name="home_service_stopped">Berhenti</string>
+    <string name="home_start_service">Aktifkan Balon</string>
+    <string name="home_stop_service">Hentikan Layanan</string>
+    <string name="home_overlay_granted">Izin overlay diberikan</string>
+    <string name="home_overlay_denied">Izin overlay belum diberikan</string>
+    <string name="home_grant_overlay">Buka Izin Overlay</string>
+    <string name="home_notif_denied">Izin notifikasi belum aktif (Android 13+). Layanan tetap dapat berjalan, tetapi notifikasi mungkin disembunyikan sistem.</string>
+    <string name="home_grant_notif">Izinkan Notifikasi</string>
+    <string name="home_quick_add">Tambah Balon</string>
+    <string name="home_manage_bubbles">Kelola Daftar</string>
+    <string name="home_group_bubbles">Tumpuk Balon</string>
+    <string name="home_ungroup_bubbles">Pisahkan Balon</string>
+    <string name="home_disable_all">Nonaktifkan Semua</string>
+    <string name="home_enable_all">Aktifkan Semua</string>
+    <string name="home_battery_warning_title">Baterai Rendah (%1$d%%)</string>
+    <string name="home_battery_warning_desc">Baterai telah mencapai ambang %1$d%%. Nonaktifkan semua balon untuk menghemat daya?</string>
+    <string name="home_battery_warning_action">Nonaktifkan Balon</string>
+    <string name="home_battery_warning_dismiss">Biarkan</string>
+    <string name="home_resource_title">Statistik Resource (Estimasi)</string>
+    <string name="home_stat_ram">Perkiraan RAM proses</string>
+    <string name="home_stat_ram_value">~%1$d MB</string>
+    <string name="home_stat_webview">Status WebView</string>
+    <string name="home_stat_webview_active">Aktif (1 instance)</string>
+    <string name="home_stat_webview_idle">Tidak aktif (0 instance)</string>
+    <string name="home_stat_bubbles">Balon aktif</string>
+    <string name="home_stat_bubbles_value">%1$d dari %2$d</string>
+    <string name="home_stat_battery">Level baterai</string>
+    <string name="home_stat_battery_value">%1$d%% (%2$s)</string>
+    <string name="home_stat_battery_saver">Mode hemat baterai</string>
+    <string name="home_stat_battery_unknown">Tidak tersedia</string>
+    <string name="home_stat_disclaimer">Angka RAM dan baterai bersifat estimasi dari sistem Android, bukan pengukuran konsumsi daya presisi.</string>
+    <string name="home_compat_note">Sistem Android dapat membatasi atau menghentikan layanan latar belakang pada beberapa merek perangkat untuk menghemat baterai.</string>
+
+    <!-- Daftar Balon -->
+    <string name="bubbles_title">Daftar Balon</string>
+    <string name="bubbles_empty_title">Belum ada balon</string>
+    <string name="bubbles_empty_desc">Tambahkan layanan web atau pintasan aplikasi untuk menampilkannya sebagai balon mengambang.</string>
+    <string name="bubbles_type_web">WebView</string>
+    <string name="bubbles_type_shortcut">Pintasan Aplikasi</string>
+    <string name="bubbles_status_active">Aktif</string>
+    <string name="bubbles_status_inactive">Nonaktif</string>
+    <string name="bubbles_move_up">Geser ke atas</string>
+    <string name="bubbles_move_down">Geser ke bawah</string>
+    <string name="bubbles_edit">Ubah</string>
+    <string name="bubbles_delete">Hapus</string>
+    <string name="bubbles_delete_confirm_title">Hapus balon?</string>
+    <string name="bubbles_delete_confirm_desc">Balon \"%1$s\" akan dihapus. Cookie sesi layanan lain tidak akan dihapus.</string>
+    <string name="bubbles_group_toggle">Kelompokkan balon</string>
+    <string name="bubbles_open_now">Buka Sekarang</string>
+
+    <!-- Tambah / Edit Balon -->
+    <string name="add_bubble_title">Tambah Balon</string>
+    <string name="edit_bubble_title">Ubah Balon</string>
+    <string name="field_presets">Preset Layanan</string>
+    <string name="field_presets_note">Gunakan URL resmi. Beberapa layanan mungkin membatasi WebView sehingga mode pintasan aplikasi lebih disarankan.</string>
+    <string name="field_name">Nama balon</string>
+    <string name="field_name_hint">Contoh: WhatsApp Web</string>
+    <string name="field_url">URL layanan</string>
+    <string name="field_url_hint">https://contoh.com</string>
+    <string name="field_package">Nama paket aplikasi (opsional)</string>
+    <string name="field_package_hint">Contoh: com.whatsapp</string>
+    <string name="field_type">Jenis balon</string>
+    <string name="field_icon">Ikon generik</string>
+    <string name="field_active">Aktifkan segera</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_confirm">Konfirmasi</string>
+    <string name="error_name_empty">Nama balon tidak boleh kosong.</string>
+    <string name="error_name_too_long">Nama balon maksimal 40 karakter.</string>
+    <string name="error_package_required">Masukkan nama paket aplikasi atau pilih jenis WebView.</string>
+    <string name="http_warning_note">URL HTTP tidak terenkripsi. Untuk keamanan lebih baik gunakan HTTPS. Aktifkan izin HTTP kustom di Pengaturan hanya jika benar-benar diperlukan.</string>
+    <string name="preset_note_whatsapp">WhatsApp Web memakai penautan perangkat tertaut; fitur dapat berbeda dari aplikasi asli.</string>
+    <string name="preset_note_limited">Layanan ini terkadang membatasi login di WebView. Jika gagal, gunakan browser eksternal atau mode pintasan aplikasi.</string>
+    <string name="preset_note_general">Membuka versi web resmi di dalam jendela mengambang tunggal.</string>
+
+    <!-- Validasi URL -->
+    <string name="url_error_empty">URL tidak boleh kosong.</string>
+    <string name="url_error_invalid">Format URL tidak valid atau mengandung karakter yang tidak diizinkan.</string>
+    <string name="url_error_scheme_blocked">Skema URL ini diblokir demi keamanan. Hanya HTTPS yang diizinkan secara default.</string>
+    <string name="url_error_http_disabled">Skema HTTP tidak diizinkan secara default. Gunakan HTTPS atau aktifkan HTTP kustom di Pengaturan.</string>
+    <string name="url_error_local_host">Alamat jaringan lokal atau file internal tidak diizinkan sebagai URL balon.</string>
+
+    <!-- Floating Window & WebView -->
+    <string name="window_minimize">Minimalkan</string>
+    <string name="window_close">Tutup</string>
+    <string name="window_reload">Muat ulang</string>
+    <string name="window_external">Buka di Browser</string>
+    <string name="window_retry">Coba Lagi</string>
+    <string name="window_loading">Memuat halaman…</string>
+    <string name="window_drag_handle">Geser jendela</string>
+    <string name="window_resize_handle">Ubah ukuran</string>
+    <string name="window_error_generic">Halaman tidak dapat dimuat. Periksa koneksi internet atau coba lagi.</string>
+    <string name="window_error_network">Tidak ada koneksi internet atau server tidak dapat dijangkau.</string>
+    <string name="window_error_ssl">Koneksi aman (SSL) gagal diverifikasi. Halaman diblokir demi keamanan data Anda.</string>
+    <string name="window_error_blocked">Situs ini kemungkinan membatasi tampilan di WebView. Silakan buka di browser eksternal.</string>
+    <string name="window_error_crash">Komponen WebView berhenti tak terduga karena keterbatasan memori. Ketuk Coba Lagi.</string>
+    <string name="window_error_timeout">Waktu pemuatan halaman habis. Periksa koneksi internet Anda lalu coba lagi.</string>
+    <string name="window_deep_link_prompt">Tautan ini ingin membuka aplikasi eksternal. Buka di luar Gelembung?</string>
+    <string name="window_open_app">Buka Aplikasi</string>
+    <string name="window_stay">Tetap di Sini</string>
+    <string name="window_app_not_installed">Aplikasi asli tidak terpasang. Membuka versi web atau browser eksternal.</string>
+    <string name="window_external_failed">Tidak ditemukan aplikasi browser atau tujuan untuk membuka tautan ini.</string>
+    <string name="bubble_action_menu_title">Aksi Balon: %1$s</string>
+    <string name="bubble_badge_note">Badge belum dibaca hanya ditampilkan bila tersedia secara langsung dari judul halaman (tanpa scraping).</string>
+
+    <!-- Pengaturan -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_section_permissions">Izin &amp; Layanan</string>
+    <string name="settings_section_bubble">Tampilan &amp; Interaksi Balon</string>
+    <string name="settings_section_battery">Mode Hemat Baterai</string>
+    <string name="settings_section_appearance">Tema &amp; Keamanan</string>
+    <string name="settings_section_notification">Notifikasi</string>
+    <string name="settings_overlay_status">Izin overlay</string>
+    <string name="settings_overlay_action">Atur izin overlay</string>
+    <string name="settings_notif_status">Pengaturan notifikasi sistem</string>
+    <string name="settings_notif_desc">Notifikasi Foreground Service wajib tampil selama layanan aktif. Untuk menghilangkan notifikasi, hentikan layanan terlebih dahulu.</string>
+    <string name="settings_notif_action">Buka Pengaturan Notifikasi</string>
+    <string name="settings_bubble_size">Ukuran balon: %1$d dp</string>
+    <string name="settings_bubble_opacity">Transparansi balon: %1$d%%</string>
+    <string name="settings_snap_edge">Menempel ke tepi layar (Edge Snap)</string>
+    <string name="settings_group_bubbles">Tumpuk balon saat tidak digunakan</string>
+    <string name="settings_badge_optional">Badge belum dibaca (opsional)</string>
+    <string name="settings_badge_desc">Mencoba membaca angka notifikasi dari judul tab halaman. Jika situs tidak menyediakannya, fitur otomatis diam tanpa error.</string>
+    <string name="settings_battery_saver">Aktifkan mode hemat baterai</string>
+    <string name="settings_battery_threshold">Ambang baterai rendah: %1$d%%</string>
+    <string name="settings_battery_auto_disable">Nonaktifkan semua balon otomatis di ambang rendah</string>
+    <string name="settings_battery_auto_desc">Secara default nonaktif agar aplikasi tidak mengubah pengaturan tanpa persetujuan Anda.</string>
+    <string name="settings_all_bubbles">Aktifkan semua balon</string>
+    <string name="settings_disable_all_confirm_title">Nonaktifkan semua balon?</string>
+    <string name="settings_disable_all_confirm_desc">Semua balon mengambang akan disembunyikan dan layanan dihentikan. Data balon tetap tersimpan aman.</string>
+    <string name="settings_theme">Tema aplikasi</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="theme_system">Ikuti sistem</string>
+    <string name="settings_allow_http">Izinkan URL kustom HTTP</string>
+    <string name="settings_allow_http_desc">Tidak disarankan. Secara default sistem hanya mengizinkan HTTPS terenkripsi.</string>
+    <string name="settings_clear_cache">Bersihkan cache WebView (simpan login)</string>
+    <string name="settings_clear_cache_desc">Menghapus file cache sementara tanpa menghapus cookie sesi login.</string>
+    <string name="settings_cache_cleared">Cache sementara berhasil dibersihkan.</string>
+
+    <!-- Informasi Aplikasi -->
+    <string name="about_title">Informasi Aplikasi</string>
+    <string name="about_architecture_title">Arsitektur &amp; Efisiensi</string>
+    <string name="about_architecture_desc">• Kotlin, Jetpack Compose, Material 3, Room, MVVM, StateFlow.\n• Maksimal satu instance WebView aktif, dihancurkan saat jendela ditutup atau diminimalkan.\n• Satu Foreground Service untuk mengelola seluruh balon.\n• Tanpa Accessibility Service, tanpa root, tanpa polling baterai terus-menerus.</string>
+    <string name="about_privacy_title">Privasi &amp; Izin</string>
+    <string name="about_privacy_desc">Gelembung hanya meminta izin yang diperlukan (overlay, foreground service, notifikasi, internet, dan status jaringan). Data daftar balon disimpan lokal di SQLite (Room). Cookie dikelola oleh Android CookieManager untuk menjaga sesi login Anda.</string>
+    <string name="about_third_party_title">Catatan Layanan Pihak Ketiga</string>
+    <string name="about_third_party_desc">Ikon balon bersifat generik tanpa logo resmi pihak ketiga. Beberapa situs dapat membatasi login WebView, memaksa pembukaan browser eksternal, atau memiliki fitur terbatas dibandingkan aplikasi aslinya.</string>
+    <string name="about_play_note">Catatan Distribusi: Penggunaan tipe layanan foregroundServiceType=\"specialUse\" perlu ditinjau sesuai kebijakan Google Play jika aplikasi didistribusikan ke Play Store.</string>
+    <string name="about_device_info">Perangkat: %1$s %2$s (Android %3$s, API %4$d)</string>
+    <string name="about_low_ram">Perangkat RAM rendah: %1$s</string>
+    <string name="about_yes">Ya</string>
+    <string name="about_no">Tidak</string>
+    <string name="about_view_onboarding">Lihat Panduan Awal</string>
+
+    <!-- Status umum -->
+    <string name="status_on">Aktif</string>
+    <string name="status_off">Nonaktif</string>
+    <string name="status_charging">Mengisi daya</string>
+    <string name="status_discharging">Baterai</string>
+    <string name="error_overlay_required">Izin tampil di atas aplikasi lain diperlukan sebelum menjalankan layanan balon.</string>
+    <string name="error_no_active_bubbles">Tidak ada balon aktif. Aktifkan minimal satu balon terlebih dahulu.</string>
+    <string name="error_database_generic">Terjadi kesalahan pada database lokal. Silakan coba lagi.</string>
+    <string name="error_service_start">Layanan tidak dapat dimulai karena pembatasan sistem Android.</string>
+</resources>

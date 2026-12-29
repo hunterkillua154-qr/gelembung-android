@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Arthaku</string>
+    <string name="app_tagline">Pelacak Investasi Bulanan Offline</string>
+    <string name="disclaimer_simulation">Ini simulasi, bukan jaminan. Investasi bisa untung maupun rugi.</string>
+    <string name="disclaimer_about">Arthaku hanya aplikasi pencatat pribadi dan tidak terhubung ke Ajaib atau server mana pun. Bukan penasihat keuangan.</string>
+</resources>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Maskot MIMI — Pose Happy (mata tersenyum ramah untuk empty state tenang / semua tugas selesai) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+
+    <group
+        android:translateX="-18"
+        android:translateY="-16">
+        <path
+            android:fillColor="#B9DFC2"
+            android:pathData="M52,32.5 C67.5,31.5 79,41 80.5,56 C82,70.5 72,81 54.5,81 C36,81 27.5,71.5 29,56.5 C30.2,43 38.5,33.2 52,32.5 Z" />
+        <path
+            android:fillColor="#91B99A"
+            android:pathData="M80.4,57.5 C81.4,70.8 71.8,81 54.5,81 C43,81 35,76.8 31.2,70.2 C39,75.5 51,77.2 62.5,74.2 C72.5,71.5 78.2,65.2 80.4,57.5 Z" />
+        <path
+            android:fillColor="#D9E8AD"
+            android:pathData="M37.5,47.5 C37,43.2 40.2,39.2 45,38.2 C47.2,37.8 48.2,39.6 46.8,41.4 C44.2,44.4 42,46.2 40,48.5 C38.8,49.8 37.6,49.1 37.5,47.5 Z" />
+        <path
+            android:fillColor="#D9E8AD"
+            android:strokeColor="#365B46"
+            android:strokeWidth="1.9"
+            android:strokeLineJoin="round"
+            android:pathData="M64,23 Q65.5,29.2 71.2,31.2 Q65.5,33.2 64,39.4 Q62.5,33.2 56.8,31.2 Q62.5,29.2 64,23 Z" />
+        <!-- Kilau kecil statis pistachio -->
+        <path
+            android:fillColor="#F4B9A8"
+            android:pathData="M31.5,33.5 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 Z" />
+        <path
+            android:fillColor="#F4B9A8"
+            android:fillAlpha="0.72"
+            android:pathData="M35.2,62.2 a4.2,2.4 0 1,0 8.4,0 a4.2,2.4 0 1,0 -8.4,0 Z" />
+        <path
+            android:fillColor="#F4B9A8"
+            android:fillAlpha="0.72"
+            android:pathData="M64.4,62.2 a4.2,2.4 0 1,0 8.4,0 a4.2,2.4 0 1,0 -8.4,0 Z" />
+        <!-- Mata lengkung gembira -->
+        <path
+            android:strokeColor="#365B46"
+            android:strokeWidth="2.8"
+            android:strokeLineCap="round"
+            android:pathData="M41.5,58 Q45.5,53.2 49.5,58" />
+        <path
+            android:strokeColor="#365B46"
+            android:strokeWidth="2.8"
+            android:strokeLineCap="round"
+            android:pathData="M58.5,58 Q62.5,53.2 66.5,58" />
+        <path
+            android:strokeColor="#365B46"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:pathData="M50.5,62.2 Q54,66 57.5,62.2" />
+    </group>
+</vector>

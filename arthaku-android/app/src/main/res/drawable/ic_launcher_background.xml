@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Latar belakang gradien Midnight #0A0E17 ke #1B2235 -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="108"
+                android:endY="108"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item
+                    android:color="#FF0A0E17"
+                    android:offset="0.0" />
+                <item
+                    android:color="#FF131826"
+                    android:offset="0.55" />
+                <item
+                    android:color="#FF1B2235"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Kilau tipis di pojok kanan atas -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="90"
+                android:centerY="18"
+                android:gradientRadius="68"
+                android:type="radial">
+                <item
+                    android:color="#26D4AF37"
+                    android:offset="0.0" />
+                <item
+                    android:color="#124F8CFF"
+                    android:offset="0.45" />
+                <item
+                    android:color="#000A0E17"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

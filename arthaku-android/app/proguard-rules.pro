@@ -1,0 +1,3 @@
+-keep class com.arthaku.app.data.local.entity.** { *; }
+-keep class com.arthaku.app.data.local.ArthakuDatabase { *; }
+-dontwarn androidx.room.**

@@ -1,0 +1,6 @@
+{
+  "name": "Arthaku",
+  "description": "Arthaku — Pelacak investasi bulanan (DCA Tracker) 100% offline untuk Reksadana, ETF, dan Bitcoin dengan Jetpack Compose, Room, dan desain Bento Grid Midnight & Gold.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

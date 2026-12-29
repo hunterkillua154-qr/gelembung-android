@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ikon adaptif utama AGENDA — Maskot MIMI (Little Green Study Buddy).
+    Seluruh elemen berada aman di dalam safe zone 66dp (21..87) dari viewport 108dp.
+    Tanpa teks, tanpa detail wajah mikro, tetap jelas pada ukuran 24dp.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Tubuh Mimi sedikit asimetris (Mint Green #B9DFC2) -->
+    <path
+        android:fillColor="#B9DFC2"
+        android:pathData="M52,32.5 C67.5,31.5 79,41 80.5,56 C82,70.5 72,81 54.5,81 C36,81 27.5,71.5 29,56.5 C30.2,43 38.5,33.2 52,32.5 Z" />
+
+    <!-- Kontur bawah lembut (Sage Green #91B99A) -->
+    <path
+        android:fillColor="#91B99A"
+        android:pathData="M80.4,57.5 C81.4,70.8 71.8,81 54.5,81 C43,81 35,76.8 31.2,70.2 C39,75.5 51,77.2 62.5,74.2 C72.5,71.5 78.2,65.2 80.4,57.5 Z" />
+
+    <!-- Aksen highlight lembut di dahi (Pistachio #D9E8AD) -->
+    <path
+        android:fillColor="#D9E8AD"
+        android:pathData="M37.5,47.5 C37,43.2 40.2,39.2 45,38.2 C47.2,37.8 48.2,39.6 46.8,41.4 C44.2,44.4 42,46.2 40,48.5 C38.8,49.8 37.6,49.1 37.5,47.5 Z" />
+
+    <!-- Aksesori bintang kecil di kepala (Pistachio #D9E8AD dengan garis tipis Forest Green) -->
+    <path
+        android:fillColor="#D9E8AD"
+        android:strokeColor="#365B46"
+        android:strokeWidth="1.9"
+        android:strokeLineJoin="round"
+        android:pathData="M64,23 Q65.5,29.2 71.2,31.2 Q65.5,33.2 64,39.4 Q62.5,33.2 56.8,31.2 Q62.5,29.2 64,23 Z" />
+
+    <!-- Pipi peach sangat halus (#F4B9A8) -->
+    <path
+        android:fillColor="#F4B9A8"
+        android:fillAlpha="0.65"
+        android:pathData="M35.2,62.2 a4,2.3 0 1,0 8,0 a4,2.3 0 1,0 -8,0 Z" />
+    <path
+        android:fillColor="#F4B9A8"
+        android:fillAlpha="0.65"
+        android:pathData="M64.8,62.2 a4,2.3 0 1,0 8,0 a4,2.3 0 1,0 -8,0 Z" />
+
+    <!-- Mata tegas (Forest Green #365B46) agar tetap jelas di 24dp -->
+    <path
+        android:fillColor="#365B46"
+        android:pathData="M41.7,56.5 a3.8,4.1 0 1,0 7.6,0 a3.8,4.1 0 1,0 -7.6,0 Z" />
+    <path
+        android:fillColor="#365B46"
+        android:pathData="M58.7,56.5 a3.8,4.1 0 1,0 7.6,0 a3.8,4.1 0 1,0 -7.6,0 Z" />
+
+    <!-- Senyum kecil ramah (Forest Green #365B46) -->
+    <path
+        android:strokeColor="#365B46"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M51.2,62 Q54,64.8 56.8,62" />
+</vector>

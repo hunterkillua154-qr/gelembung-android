@@ -1,0 +1,254 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Nunito', system-ui, -apple-system, sans-serif;
+    --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+    --font-brand: 'Fredoka', 'Nunito', system-ui, sans-serif;
+    --font-greeting: 'Fraunces', Georgia, serif;
+    --font-tab-title: 'Lora', Georgia, serif;
+
+    /* Palet terpusat AGENDA — Cream Sage (Mode Terang) */
+    --mimi-mint: #B9DFC2;
+    --mimi-sage: #91B99A;
+    --mimi-pistachio: #D9E8AD;
+    --mimi-forest: #315F4A;
+    --mimi-cream: #FFF8E8;
+    --mimi-peach: #F4B9A8;
+
+    --clay-bg: #FFF8E8;
+    --clay-desk: #EFE8D6;
+    --clay-card: #FFFDF7;
+    --clay-card-alt: #F6F2E4;
+    --clay-primary: #315F4A;
+    --clay-on-primary: #FFFFFF;
+    --clay-matcha: #B9DFC2;
+    --clay-peach: #F4B9A8;
+    --clay-yellow: #D9E8AD;
+    --clay-text: #315F4A;
+    --clay-muted: #53705E;
+    --clay-ink: #315F4A;
+    --clay-divider: rgba(49, 95, 74, 0.14);
+
+    /* Bayangan ringan tanpa blur berat */
+    --clay-shadow: 0 4px 12px rgba(49, 95, 74, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    --clay-shadow-sm: 0 2px 6px rgba(49, 95, 74, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.80);
+    --clay-shadow-green: 0 4px 12px rgba(49, 95, 74, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    --clay-shadow-matcha: 0 3px 10px rgba(49, 95, 74, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    --clay-shadow-peach: 0 3px 10px rgba(128, 72, 58, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    --clay-shadow-yellow: 0 3px 10px rgba(82, 98, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.60);
+    --clay-inset: inset 0 2px 4px rgba(49, 95, 74, 0.09);
+    --clay-nav-shadow: 0 8px 20px rgba(49, 95, 74, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .dark {
+    /* Palet terpusat AGENDA — Midnight Sage (Mode Gelap) */
+    --clay-bg: #151C2B;
+    --clay-desk: #0D121C;
+    --clay-card: #29384A;
+    --clay-card-alt: #324357;
+    --clay-primary: #315F4A;
+    --clay-on-primary: #FFFFFF;
+    --clay-matcha: #B9DFC2;
+    --clay-peach: #F4B9A8;
+    --clay-yellow: #D9E8AD;
+    --clay-text: #EEF3F8;
+    --clay-muted: #B0C0D1;
+    --clay-ink: #315F4A;
+    --clay-divider: rgba(185, 223, 194, 0.14);
+
+    --clay-shadow: 0 4px 12px rgba(7, 11, 19, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --clay-shadow-sm: 0 2px 6px rgba(7, 11, 19, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --clay-shadow-green: 0 4px 12px rgba(7, 11, 19, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --clay-shadow-matcha: 0 3px 10px rgba(7, 11, 19, 0.28);
+    --clay-shadow-peach: 0 3px 10px rgba(7, 11, 19, 0.28);
+    --clay-shadow-yellow: 0 3px 10px rgba(7, 11, 19, 0.28);
+    --clay-inset: inset 0 2px 4px rgba(7, 11, 19, 0.40);
+    --clay-nav-shadow: 0 8px 20px rgba(7, 11, 19, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+    font-family: var(--font-body);
+    background-color: var(--clay-desk);
+    color: var(--clay-text);
+    transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1),
+      color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .font-brand {
+    font-family: var(--font-brand);
+  }
+
+  .font-greeting {
+    font-family: var(--font-greeting);
+  }
+
+  .font-tab-title {
+    font-family: var(--font-tab-title);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.clay-card {
+  background: var(--clay-card);
+  border-radius: 24px;
+  box-shadow: var(--clay-shadow);
+  color: var(--clay-text);
+}
+
+.clay-card-sm {
+  background: var(--clay-card);
+  border-radius: 20px;
+  box-shadow: var(--clay-shadow-sm);
+  color: var(--clay-text);
+}
+
+.clay-card-green {
+  background: var(--clay-primary);
+  border-radius: 26px;
+  box-shadow: var(--clay-shadow-green);
+  color: #FFFFFF;
+}
+
+.clay-card-matcha {
+  background: #B9DFC2;
+  border-radius: 24px;
+  box-shadow: var(--clay-shadow-matcha);
+  color: #315F4A;
+}
+
+.clay-card-peach {
+  background: #F4B9A8;
+  border-radius: 24px;
+  box-shadow: var(--clay-shadow-peach);
+  color: #315F4A;
+}
+
+.clay-card-yellow {
+  background: #D9E8AD;
+  border-radius: 24px;
+  box-shadow: var(--clay-shadow-yellow);
+  color: #315F4A;
+}
+
+.clay-inset {
+  background: var(--clay-bg);
+  border-radius: 18px;
+  box-shadow: var(--clay-inset);
+  color: var(--clay-text);
+}
+
+.clay-nav {
+  background: var(--clay-card);
+  border-radius: 28px;
+  box-shadow: var(--clay-nav-shadow);
+}
+
+/* Transisi warna halus saat berganti Light / Dark Mode */
+.clay-card,
+.clay-card-sm,
+.clay-card-green,
+.clay-card-matcha,
+.clay-card-peach,
+.clay-card-yellow,
+.clay-inset,
+.clay-nav {
+  transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Tanpa animasi tombol, kartu, navigasi, atau latar (aturan ketat performa RAM rendah) */
+.clay-press,
+.clay-press-sm,
+.animate-card-rise,
+.animate-clay-pop {
+  animation: none;
+  transition: none;
+}
+
+/* === ANIMASI HANYA DIIZINKAN DI DUA TEMPAT: SPLASH SCREEN & IDLE SEKALI DI BERANDA === */
+
+/* A. Splash Screen: bounce ringan -> kedip sekali -> fade-in AGENDA (total ~1.25s) */
+@keyframes mimi-splash-bounce {
+  0% { transform: scale(0.74); opacity: 0; }
+  62% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-mimi-splash-bounce {
+  transform-origin: 50% 65%;
+  animation: mimi-splash-bounce 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes mimi-blink-once {
+  0%, 100% { transform: scaleY(1); }
+  45%, 55% { transform: scaleY(0.14); }
+}
+
+.animate-mimi-splash-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mimi-blink-once 210ms ease-in-out 460ms 1 forwards;
+}
+
+@keyframes mimi-wordmark-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-mimi-wordmark-fade {
+  opacity: 0;
+  animation: mimi-wordmark-fade 280ms ease-out 660ms forwards;
+}
+
+/* B. Header Beranda: 1 siklus floating ringan + 1 kedipan lalu BERHENTI permanen */
+@keyframes mimi-home-float-once {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-mimi-home-once {
+  animation: mimi-home-float-once 1100ms ease-in-out 180ms 1 forwards;
+}
+
+.animate-mimi-home-blink-once {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mimi-blink-once 210ms ease-in-out 640ms 1 forwards;
+}
+
+.agenda-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.agenda-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.agenda-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--clay-divider);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
