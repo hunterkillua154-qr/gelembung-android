@@ -385,7 +385,7 @@ class FloatingWindowManager(
                         ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
                         context.startActivity(intent)
                     } catch (e: Exception) {
-                        AppLogger.w(tag, "Gagal membuka deep link eksternal", e)
+                        AppLogger.w(this@FloatingWindowManager.tag, "Gagal membuka deep link eksternal", e)
                         ExternalLauncher.openUrlInExternalBrowser(
                             context,
                             activeBubble?.url ?: item.url,
