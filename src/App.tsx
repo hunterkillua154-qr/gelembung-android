@@ -18,6 +18,11 @@ import { ExamsView } from './agenda/ExamsView';
 import { CalendarView } from './agenda/CalendarView';
 import { SettingsView } from './agenda/SettingsView';
 import { MimiSplashOverlay } from './agenda/MimiMascot';
+import {
+  registerAgendaBackButton,
+  scheduleAgendaReminders,
+  syncAgendaStatusBar,
+} from './agenda/nativeBridge';
 
 const NAV_ITEMS: Array<{
   id: Exclude<AgendaTab, 'pengaturan' | 'kalender'>;
@@ -99,6 +104,32 @@ export default function App() {
     mq.addEventListener('change', handler);
     return () => mq.removeEventListener('change', handler);
   }, [data.setting.themeMode]);
+
+  useEffect(() => {
+    void syncAgendaStatusBar(isDarkResolved);
+  }, [isDarkResolved]);
+
+  useEffect(() => {
+    return registerAgendaBackButton(() => {
+      const openDialog = document.querySelector('[role="dialog"]');
+      if (openDialog) {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+        return true;
+      }
+      if (activeTab !== 'beranda') {
+        setActiveTab('beranda');
+        return true;
+      }
+      return false;
+    });
+  }, [activeTab]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      void scheduleAgendaReminders(data);
+    }, 500);
+    return () => window.clearTimeout(timer);
+  }, [data.tasks, data.exams, data.subjects, data.setting.defaultExamReminderTime]);
 
   const addSubject = (name: string, shortCode: string): number => {
     const existing = data.subjects.find(

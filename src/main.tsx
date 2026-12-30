@@ -1,5 +1,5 @@
 import {createRoot} from 'react-dom/client';
-import GelembungPreviewApp from './gelembung/GelembungPreviewApp.tsx';
+import App from './App.tsx';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(<GelembungPreviewApp />);
+createRoot(document.getElementById('root')!).render(<App />);

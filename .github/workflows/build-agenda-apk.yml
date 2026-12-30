@@ -1,0 +1,177 @@
+name: Build Agenda APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java 21 (required by Capacitor 9)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install system SVG converter (for Mimi icons)
+        run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
+
+      - name: Install npm dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Type-check Agenda app
+        run: npm run lint
+
+      - name: Build exact web preview (dist/)
+        run: npm run build
+
+      - name: Strip unused leftover non-Agenda assets from dist/
+        run: |
+          rm -rf dist/assets/aistudio dist/src/assets
+          ls -lh dist/
+          du -sh dist/
+
+      - name: Generate Android project and sync Capacitor plugins
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Generate Mimi launcher & notification icons
+        run: |
+          python3 - << 'PY'
+          import os, subprocess
+
+          res_dir = "android/app/src/main/res"
+          sizes = {
+              "mipmap-mdpi": (48, 108),
+              "mipmap-hdpi": (72, 162),
+              "mipmap-xhdpi": (96, 216),
+              "mipmap-xxhdpi": (144, 324),
+              "mipmap-xxxhdpi": (192, 432),
+          }
+
+          for folder, (legacy_px, fg_px) in sizes.items():
+              out_dir = os.path.join(res_dir, folder)
+              os.makedirs(out_dir, exist_ok=True)
+              subprocess.check_call([
+                  "rsvg-convert", "-w", str(legacy_px), "-h", str(legacy_px),
+                  "android-assets/mimi-icon.svg",
+                  "-o", os.path.join(out_dir, "ic_launcher.png"),
+              ])
+              subprocess.check_call([
+                  "rsvg-convert", "-w", str(legacy_px), "-h", str(legacy_px),
+                  "android-assets/mimi-icon.svg",
+                  "-o", os.path.join(out_dir, "ic_launcher_round.png"),
+              ])
+              subprocess.check_call([
+                  "rsvg-convert", "-w", str(fg_px), "-h", str(fg_px),
+                  "android-assets/mimi-foreground.svg",
+                  "-o", os.path.join(out_dir, "ic_launcher_foreground.png"),
+              ])
+
+          # Notification small icon (white silhouette)
+          notif_sizes = {
+              "drawable-mdpi": 24,
+              "drawable-hdpi": 36,
+              "drawable-xhdpi": 48,
+              "drawable-xxhdpi": 72,
+              "drawable-xxxhdpi": 96,
+          }
+          for folder, px in notif_sizes.items():
+              out_dir = os.path.join(res_dir, folder)
+              os.makedirs(out_dir, exist_ok=True)
+              subprocess.check_call([
+                  "rsvg-convert", "-w", str(px), "-h", str(px),
+                  "android-assets/mimi-notif.svg",
+                  "-o", os.path.join(out_dir, "ic_stat_mimi.png"),
+              ])
+
+          # Set adaptive icon background color to Cream Sage (#FFF8E8)
+          bg_path = os.path.join(res_dir, "values", "ic_launcher_background.xml")
+          os.makedirs(os.path.dirname(bg_path), exist_ok=True)
+          with open(bg_path, "w", encoding="utf-8") as f:
+              f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#FFF8E8</color>\n</resources>\n')
+          PY
+
+      - name: Patch AndroidManifest permissions and Cream Sage colors
+        run: |
+          python3 - << 'PY'
+          import os, xml.etree.ElementTree as ET
+
+          manifest_path = "android/app/src/main/AndroidManifest.xml"
+          ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
+          tree = ET.parse(manifest_path)
+          root = tree.getroot()
+          ns = "{http://schemas.android.com/apk/res/android}"
+
+          existing = {
+              el.attrib.get(ns + "name")
+              for el in root.findall("uses-permission")
+          }
+          needed = [
+              "android.permission.POST_NOTIFICATIONS",
+              "android.permission.RECEIVE_BOOT_COMPLETED",
+              "android.permission.WAKE_LOCK",
+          ]
+          for perm in needed:
+              if perm not in existing:
+                  el = ET.Element("uses-permission")
+                  el.set(ns + "name", perm)
+                  root.insert(0, el)
+
+          # Keep app strictly offline-focused in behavior while allowing Capacitor local server
+          tree.write(manifest_path, encoding="utf-8", xml_declaration=True)
+
+          # Update app display name to Agenda
+          strings_path = "android/app/src/main/res/values/strings.xml"
+          if os.path.exists(strings_path):
+              stree = ET.parse(strings_path)
+              sroot = stree.getroot()
+              for s in sroot.findall("string"):
+                  if s.attrib.get("name") in ("app_name", "title_activity_main"):
+                      s.text = "Agenda"
+              stree.write(strings_path, encoding="utf-8", xml_declaration=True)
+
+          # Update base theme window background to Cream Sage / Midnight Sage
+          colors_light = "android/app/src/main/res/values/colors.xml"
+          if os.path.exists(colors_light):
+              with open(colors_light, "r", encoding="utf-8") as f:
+                  txt = f.read()
+              if "colorPrimary" in txt:
+                  import re
+                  txt = re.sub(r'name="colorPrimary">[^<]+<', 'name="colorPrimary">#315F4A<', txt)
+                  txt = re.sub(r'name="colorPrimaryDark">[^<]+<', 'name="colorPrimaryDark">#315F4A<', txt)
+                  txt = re.sub(r'name="colorAccent">[^<]+<', 'name="colorAccent">#B9DFC2<', txt)
+                  with open(colors_light, "w", encoding="utf-8") as f:
+                      f.write(txt)
+          PY
+
+      - name: Build Debug APK (ready to install)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload Agenda APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Agenda-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30

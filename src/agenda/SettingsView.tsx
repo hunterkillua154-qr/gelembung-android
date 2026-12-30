@@ -5,6 +5,7 @@ import { TASK_REMINDER_OPTIONS, sanitizeAgendaData, todayIso } from './utils';
 import { ConfirmModal, FieldLabel, SectionTitle, SegmentChip } from './components';
 import { MimiSvg } from './MimiMascot';
 import { AnimatedThemeToggle } from './AnimatedThemeToggle';
+import { exportAgendaBackupFile } from './nativeBridge';
 
 interface SettingsViewProps {
   data: AgendaData;
@@ -35,24 +36,28 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [showResetConfirm, setShowResetConfirm] = useState(false);
 
-  const handleExport = () => {
+  const handleExport = async () => {
     const payload = {
       app: 'Agenda',
       schemaVersion: 2,
       exportedAt: new Date().toISOString(),
       ...data,
     };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `agenda-backup-${todayIso()}.json`;
-    a.click();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    onMarkBackupDone();
-    setStatusMessage(
-      `Cadangan tersimpan: ${data.tasks.length} tugas, ${data.exams.length} ulangan, ${data.schedules.length} jadwal, ${data.grades.length} nilai.`
-    );
+    const json = JSON.stringify(payload, null, 2);
+    const filename = `agenda-backup-${todayIso()}.json`;
+    try {
+      const result = await exportAgendaBackupFile(json, filename);
+      if (result === 'cancelled') {
+        setStatusMessage('Ekspor cadangan dibatalkan.');
+        return;
+      }
+      onMarkBackupDone();
+      setStatusMessage(
+        `Cadangan tersimpan: ${data.tasks.length} tugas, ${data.exams.length} ulangan, ${data.schedules.length} jadwal, ${data.grades.length} nilai.`
+      );
+    } catch {
+      setStatusMessage('Gagal mengekspor cadangan. Coba ulangi beberapa saat lagi.');
+    }
   };
 
   const handleImportFile = (file: File) => {
